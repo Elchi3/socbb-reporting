@@ -3,6 +3,43 @@
 **Scope:** Improving the state of web tests in Chromium-based browsers.
 **Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
 
+## November 30 - December 13 2026 (weeks 49-50)
+
+### Summary
+
+This is a report covering weeks 49-50. Of highlight, two Test Expectations fixes were merged (the tab stop threshold and option accesskey toggling in select with multiple), two more are in review (SVG `preserveAspectRatio` in `<image>` and `half-border-box` in `clip-path`), more `fast/url` tests were migrated to WPT, and five more content_shell.filter entries were cleaned up.
+
+### Test Expectations
+
+#### Tab stop threshold
+- [Merged] Use 0.5ch for the tab stop threshold - https://chromium-review.googlesource.com/c/chromium/src/+/8853852
+  - https://crbug.com/579016027
+
+#### Option accesskey in select with multiple
+- [Merged] Only toggle option by accesskey in select with multiple - https://chromium-review.googlesource.com/c/chromium/src/+/8842287
+  - https://crbug.com/579026175
+
+#### SVG images in `<image>`
+- [Review] Use the image's preserveAspectRatio for SVG images in `<image>` - https://chromium-review.googlesource.com/c/chromium/src/+/8927122
+  - https://crbug.com/582904060
+
+#### clip-path
+- [Review] Accept half-border-box in clip-path - https://chromium-review.googlesource.com/c/chromium/src/+/8949056
+  - https://crbug.com/590399622
+
+### content_shell.filter cleanup
+- [Done] Remove css layout api tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8949051
+- [Done] Remove css color tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8954490
+- [Done] Remove permissions policy tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8955948
+- [Done] Remove network error logging tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8948990
+- [Done] Remove payment request and other tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8953388
+
+### Internal tests cleanup (https://crbug.com/485677942)
+- Migrating the entire fast/url directory to WPT through multiple CLs.
+  - [Merged] Migrate fast/url host, IP address and port tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8866766
+  - [Merged] Migrate fast/url fragment, query, mailto and EUC-KR tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8902922
+  - [Review] Migrate fast/url relative URL tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8926722
+
 ## November 16 - Nov 29 2026 (weeks 47-48)
 
 This report covers weeks 47-48. Of highlight, several fixes were merged (stale untriaged import expectations, a reference file using Ahem, and skipping view transitions when a new element becomes skipped content), more `fast/` internal tests were removed or migrated to WPT, including `fast/domurl`, `fast/dom/TreeWalker`, `fast/forms/output` and parts of `fast/url`, and more content_shell.filter entries were cleaned up.
