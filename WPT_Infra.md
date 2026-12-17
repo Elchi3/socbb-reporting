@@ -2,6 +2,97 @@
 
 **Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
 
+## November 30 - December 13 2026 (weeks 49-50)
+
+### Summary
+
+This is a report covering weeks 49-50. Of highlight, the HTML-AAM date input ATK mappings and the matching aamtests update were merged, the `browsingContext.navigate` navigation ID and wdspec work was merged, the Payment Request automation prototype runs 30 of the 35 manual tests with an explainer published and a positive first response on the spec proposal, the spelling and grammar proposal was discussed at the December 9th WebDriver meeting, and a proof of concept now automates the page zoom viewport check.
+
+### WPT: Cannot test browser-initiated reload
+- https://issues.chromium.org/issues/568079742
+- [Merged] Allow callers of navigate to get the navigation ID - https://github.com/whatwg/html/pull/13078
+- [Merged] [wdspec] Test that browsingContext.navigate doesn't fire a navigate event - https://github.com/web-platform-tests/wpt/pull/63659
+
+### WPT: Prevent duplication between HTML-AAM and Core-AAM tests
+- [Fixed] https://issues.chromium.org/issues/574059443
+- [Merged] HTML-AAM: update ATK mappings for date, datetime-local, month and week inputs - https://github.com/w3c/aria/pull/2991
+- [Merged] aamtests: Update HTML-AAM date input tests for the new ATK mappings - https://github.com/web-platform-tests/wpt/pull/66251
+
+### WPT: Add ability to test with popup blocker enabled
+- https://issues.chromium.org/issues/576696063
+- Built a Chromium prototype of the command with passing tests
+- Currently drafting the explainer
+
+### WPT: Payment Request API requires mock payments to automate tests
+- https://issues.chromium.org/issues/576696062
+- Built a Chromium prototype, 30 of the 35 manual tests run in automation with it (uploading soon)
+- Published an explainer - https://github.com/Igalia/explainers/blob/main/payment-request-automation/README.md
+- Proposed an Automation section for the spec - https://github.com/w3c/payment-request/issues/799#issuecomment-7394237650, positive first response from Stephen McGruer
+
+### WPT: Web initiated downloads not possible to test for
+- https://issues.chromium.org/issues/570039623
+- [In Review, One Approval] [testdriver] Add test_driver.bidi.browsing_context download events - https://github.com/web-platform-tests/wpt/pull/63999 (updated after review)
+
+### WPT: Spelling and Grammar error tests need WPT infra support
+- https://issues.chromium.org/issues/40288147
+- Discussed at the December 9th WebDriver meeting - https://github.com/w3c/webdriver-bidi/issues/1162#issuecomment-7559790759
+- [In Review] Add browsingContext.addTextMarker and browsingContext.removeTextMarker commands - https://github.com/w3c/webdriver-bidi/pull/1232
+
+### Implement a WebDriver endpoint to retrieve an accessibility property bag for automated testing
+- https://issues.chromium.org/issues/486968069
+- [In Review] Get Accessibility Properties - https://github.com/w3c/webdriver/pull/1960
+- Reviewed Add axNodeId and frameId parameters to Accessibility.getPartialAXTree (https://chromium-review.googlesource.com/c/chromium/src/+/8283221) from an outside contributor
+
+### Support native find-in-page in WPT
+- https://issues.chromium.org/issues/492228028
+- No progress
+  - https://github.com/w3c/webdriver-bidi/issues/1157 has no updates, waiting for feedback
+  - https://crrev.com/c/8700338 is WIP where improvements proposed to the WebDriver BiDi were prototyped, it cannot be sent for review until there is positive feedback for the approach
+
+### Installable web apps in WPT
+- https://issues.chromium.org/issues/494012779
+- Made one step
+  - https://github.com/w3c/webdriver-bidi/issues/1228 is the formal proposal of extensions to WebDriver BiDi that would shape the new API for managing persistent sessions and install web apps
+
+### Make it possible to test classic scrollbars
+- https://issues.chromium.org/issues/570412107
+- Made one more step
+  - https://crrev.com/c/8910853 is on review
+
+### Timeouts in aamtests
+- https://issues.chromium.org/issues/565453068
+- No progress but the task is now on other people
+
+### Automate Notifications API
+- https://issues.chromium.org/issues/576760752
+- No progress
+  - https://crrev.com/c/8775914 is still on review
+
+### Automate clicks in tests
+- https://issues.chromium.org/issues/570354842
+- No progress
+  - https://github.com/web-platform-tests/wpt/pull/64033 is still on review
+
+### Trigger loss of 2D canvas context
+- https://issues.chromium.org/issues/581318167
+- Started the work
+  - https://github.com/whatwg/html/issues/13415: sent a proposal for new WebDriver BiDi
+
+### WPT reftests for HDR and wide gamut color
+- WPT-side RFC and standardization: no progress
+  - [In Review] WPT RFC PR #242 (https://github.com/web-platform-tests/rfcs/pull/242): Still waiting further feedback.
+
+### Mock devices for getUserMedia() tests
+- [In Review] Wait for the service to confirm mock camera removal - https://chromium-review.googlesource.com/c/chromium/src/+/8921872
+- [WIP] [DevTools] Add Browser.removeMockCamera - https://chromium-review.googlesource.com/c/chromium/src/+/8963269
+
+### Page zoom / device pixel ratio testing
+- [In Review] Test image source selection and dimensions at DPR 1.25 and 2 - https://github.com/web-platform-tests/wpt/pull/66237
+- [POC] [Blink] Test layout viewport width when page zoom changes - https://chromium-review.googlesource.com/c/chromium/src/+/8979905
+  - Automated the page zoom check from the manual WPT `viewport-dimensions-scrollbars-manual.html` using Blink's `testRunner.setPageZoomFactor()`.
+  - The test verifies that `window.innerWidth` halves at 200% zoom and returns to its original value at 100% zoom, while `window.outerWidth` stays the same.
+
+
 ## November 16 - Nov 29 2026 (weeks 47-48)
 
 ### Summary

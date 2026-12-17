@@ -1,5 +1,98 @@
 # SOCBB Interop Igalia Status Updates
 
+## November 30 - December 13 2026 (weeks 49-50)
+
+* **Scope:** Improving standards compliance and resolving interoperability issues across CSS features.
+
+### Summary
+
+This is a report covering weeks 49-50. Of highlight, the WPT test showing the BaseAudioContext async state transition issue was merged while the ChromeStatus entry and DevTrial instructions are in progress, the Intent to Ship for CSS `color-mix()` with one or more colors was requested, the Intent to Ship for `object-fit` and `object-position` on SVG documents is nearly finished with a ChromeStatus entry created for SVG intrinsic sizing, and the other pending experimental worker and selector features were checked with a plan for each.
+
+### BaseAudioContext should not skip suspended state upon construction
+- https://crbug.com/40140417
+- Feature Status: Preparing DevTrial
+  - Add wpt test that clearly shows the async state transition issue:
+    - [ MERGED ] https://crrev.com/c/8951437
+    - Waiting for the wpt.fyi update
+  - ChromeStatus:
+    - [ WIP ] https://chromestatus.com/feature/5121097476472832
+  - DevTrial instructions:
+    - [ WIP ] https://github.com/Igalia/explainers/pull/123
+
+### Make `blob` URL opaque when it has non-http/https/file inner scheme
+- https://crbug.com/534847486
+- [ REVIEW ] https://crrev.com/c/8090107
+- Still waiting for the review response.
+
+### Worker/Worklet CSP violations on worker/worklet module tree fetching don't fire securitypolicyviolation event
+- https://crbug.com/40612680
+- Notify worker/worklet fetch failure after CSP violation event
+  - [ REVIEW ] https://crrev.com/c/8700836
+  - Got review comment from CSP owner, still waiting for the response from Worker owner.
+
+### Use initiator origin for navigating `javascript:` URL
+- wpt: html/browsers/origin/inheritance/javascript-url.html
+- Exploring feasible solutions, relevant issue, and potential risk
+  - 'using previous origin' vs 'using initiator origin'
+  - Check for any connection to the origin agent cluster issue
+  - Check potential security risk from referencing origin instead of copying.
+
+### Pending experimental features
+- SerializeInvalidSelectorsInForgivingSelectorList
+  - https://crbug.com/40277472
+  - experimental since 153 without UseCounter
+  - No ChromeStatus and Intent yet
+  - Plan: Prepare PSA and land
+- NoSynchronousThrowForCrossOriginBlockedWorker
+  - https://crbug.com/40676421
+  - experimental since 156
+  - UseCounter: https://chromestatus.com/metrics/feature/timeline/popularity/6025 (0.44%)
+  - ChromeStatus: https://chromestatus.com/feature/5174660823121920
+  - Plan: Prepare DevTrial
+- IgnoreSchemeExemptionForImportScriptsMimeTypeCheck
+  - https://crbug.com/582540332
+  - experimental since 160
+  - UseCounter: https://chromestatus.com/metrics/feature/timeline/popularity/6099
+  - No ChromeStatus and Intent yet
+  - Plan: Wait for 160 stable release and check UseCounter
+- DispatchWorkerCSPViolationEventForModuleGraphFetching
+  - https://crbug.com/40612680
+  - experimental since 157 without UseCounter
+  - Waiting for the CSP violation event dispatching order issue fixed (https://crrev.com/c/8700836)
+  - Plan: Prepare PSA after the last fix landed.
+ 
+### object-fit and object-position on SVG documents in `<object>` and `<embed>`
+- [INTENT TO SHIP] object-fit and object-position apply to SVG documents in `<object>` and `<embed>`
+  - https://crbug.com/41302806
+  - https://chromestatus.com/feature/4886345347629056
+  - https://groups.google.com/a/chromium.org/d/msgid/blink-dev/6ab09c5b.60d96795.386b54.0022.GAE%40google.com
+  - [MERGED] https://crrev.com/c/8605547 : support out-of-process SVG.
+  - [REVIEW] https://crrev.com/c/8815308 Distinguish SVG natural size from responsive HTML size
+    - Needed multiple rounds with all the reviewers, should be finished soon.
+    - https://issues.chromium.org/issues/585446852
+
+### SVG intrinsic sizing in an image context
+- [INTENT TO SHIP] SVG intrinsic sizing in an image context
+  - Created the Chromestatus entry, will send the Intent to Ship this week.
+  - https://chromestatus.com/feature/5142356289519616
+  - https://crbug.com/40898537
+
+### namespaces in `attr()`
+- [NEXT] Support namespaces in `attr()`
+  - Will pick up this work after the two above are done.
+  - https://crrev.com/c/7931006
+
+### CSS Colors interop issues
+- CSS color-mix() with one or more colors
+  - https://issues.chromium.org/issues/407806416
+  - Intent-to-ship request
+    - https://groups.google.com/a/chromium.org/d/msgid/blink-dev/6b174487.5788ee7e.56346.01ea.GAE%40google.com
+- Color conversion issues
+  - Analysis of a few ongoing and stalled CLs (by Fredrik Söderquist)
+    - https://chromium-review.googlesource.com/c/chromium/src/+/8060828
+    - https://chromium-review.googlesource.com/c/chromium/src/+/8774529
+  - Implementing some additional changes to solve the regressions caused by the CLs mentioned before
+
 ## November 16 - Nov 29 2026 (weeks 47-48)
 
 * **Scope:** Improving standards compliance and resolving interoperability issues across CSS features.
